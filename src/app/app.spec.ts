@@ -1,3 +1,8 @@
+/**
+ * Fichier: src/app/app.spec.ts
+ * Description: Tests unitaires pour `app`. Contient les suites et mocks initiaux.
+ * Remarques: Expliquer les prérequis pour exécuter ces tests.
+ */
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
 

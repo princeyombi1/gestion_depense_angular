@@ -1,0 +1,38 @@
+<!-- Fichier: src/app/features/expenses/expenses/components/expense-item/expense-item.html -->
+<!-- Description: Template d'un élément de dépense (affichage date, montant, description). -->
+<!-- Remarques: Noter les bindings et les handlers d'événements (click). -->
+<div class="my-3 flex items-center justify-between bg-gray-50 p-4 rounded-xl border hover:bg-gray-100 transition">
+
+  <div>
+
+    <h3 class="font-semibold text-gray-800">
+      {{ expense.title }}
+    </h3>
+
+    <p class="text-xs text-gray-500">
+      {{ expense.category | uppercase }} • {{ expense.date | date }}
+    </p>
+
+  </div>
+
+  <div class="text-right">
+
+    <p class="font-bold text-indigo-600">
+      {{ expense.amount }} FCFA
+    </p>
+    <button
+      (click)="editingExpense(expense)"
+      class="text-blue-500 hover:text-blue-700"
+    >
+      ✏️ Modifier
+    </button>
+    <button
+      (click)="deleteExpense(expense.id)"
+      class="text-xs text-red-500 hover:underline"
+    >
+       🗑 Supprimer
+    </button>
+
+  </div>
+
+</div>

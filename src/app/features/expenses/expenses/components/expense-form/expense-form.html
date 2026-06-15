@@ -1,0 +1,56 @@
+<!-- Fichier: src/app/features/expenses/expenses/components/expense-form/expense-form.html -->
+<!-- Description: Template du formulaire de dépense (inputs, labels, boutons). -->
+<!-- Remarques: Documenter les interactions (submit, annuler) et les directives utilisées. -->
+<div class="max-w-md mx-auto bg-white p-6 rounded-xl shadow">
+
+  <h2 class="text-xl font-bold mb-4">
+    Ajouter une dépense
+  </h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="space-y-4">
+
+    <!-- Title -->
+    <input
+      formControlName="title"
+      placeholder="Titre"
+      class="w-full border p-3 rounded-lg focus:ring-2 focus:ring-blue-400"
+    />
+
+    <!-- Amount -->
+    <input
+      formControlName="amount"
+      type="number"
+      placeholder="Montant"
+      class="w-full border p-3 rounded-lg focus:ring-2 focus:ring-blue-400"
+    />
+
+    <!-- Category -->
+    <select
+      formControlName="category"
+      class="w-full border p-3 rounded-lg focus:ring-2 focus:ring-blue-400"
+    >
+      <option value="food">Food</option>
+      <option value="transport">Transport</option>
+      <option value="shopping">Shopping</option>
+      <option value="education">Education</option>
+      <option value="other">Other</option>
+    </select>
+
+    <!-- Button -->
+    <button
+      type="submit"
+      [disabled]="form.invalid || form.pending"
+      class="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 transition disabled:opacity-50 disabled:cursor-not-allowed"
+    >
+
+      @if(expenseService.editingExpense()) {
+        Mettre à jour
+      } @else {
+        Ajouter
+      }
+
+    </button>
+
+  </form>
+
+</div>
